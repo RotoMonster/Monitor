@@ -36,7 +36,6 @@ public class MainViewModel : ViewModelBase
         {
             new NflScheduleCheck(context),
             new NflRostersCheck(context),
-            new NflInjuriesCheck(context),
             new NflBoxScoreCheck(context),
             new NflReprocessCheck(context),
             new NflverseCheck(context),
@@ -68,6 +67,11 @@ public class MainViewModel : ViewModelBase
         if (settings.AdvancedOwnership.Enabled)
         {
             checks.AddRange(AdvancedOwnershipCheck.CreateAll(settings.AdvancedOwnership));
+        }
+
+        if (settings.InjuryImport.Enabled)
+        {
+            checks.Add(new InjuryImportCheck(settings.InjuryImport));
         }
 
         if (settings.LineupSnapshot.Enabled && !string.IsNullOrWhiteSpace(nfl.ConnectionString))

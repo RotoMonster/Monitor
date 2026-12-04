@@ -10,6 +10,8 @@ public class MonitorSettings
 
     public AdvancedOwnershipSettings AdvancedOwnership { get; set; } = new();
 
+    public InjuryImportSettings InjuryImport { get; set; } = new();
+
     public TwitterPlayerImportSettings TwitterPlayerImport { get; set; } = new();
 
     public DailyCleanupSettings DailyCleanup { get; set; } = new();
@@ -263,4 +265,19 @@ public class DailyCleanupSettings
     public int TaskDays { get; set; } = 2;
 
     public bool DryRun { get; set; }
+}
+
+public class InjuryImportSettings
+{
+    public bool Enabled { get; set; }
+
+    public string BaseUrl { get; set; } = "";
+
+    public string ApiKey { get; set; } = "";
+
+    public string Provider { get; set; } = "espn";
+
+    public int IntervalMinutes { get; set; } = 60;
+
+    public int TimeoutMinutes { get; set; } = 5;
 }
