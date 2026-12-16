@@ -12,6 +12,8 @@ public class MonitorSettings
 
     public InjuryImportSettings InjuryImport { get; set; } = new();
 
+    public GameDayStatusSettings GameDayStatus { get; set; } = new();
+
     public TwitterPlayerImportSettings TwitterPlayerImport { get; set; } = new();
 
     public DailyCleanupSettings DailyCleanup { get; set; } = new();
@@ -265,6 +267,21 @@ public class DailyCleanupSettings
     public int TaskDays { get; set; } = 2;
 
     public bool DryRun { get; set; }
+}
+
+public class GameDayStatusSettings
+{
+    public bool Enabled { get; set; }
+
+    public int IntervalMinutes { get; set; } = 10;
+
+    public int WindowMinutes { get; set; } = 95;
+
+    public bool AiCompare { get; set; } = false;
+
+    public List<int> AiApiSourceSetupIds { get; set; } = new() { 1, 3 };
+
+    public int AiMinutesBefore { get; set; } = 85;
 }
 
 public class InjuryImportSettings

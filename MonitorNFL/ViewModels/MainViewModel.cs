@@ -74,6 +74,11 @@ public class MainViewModel : ViewModelBase
             checks.Add(new InjuryImportCheck(settings.InjuryImport));
         }
 
+        if (settings.InjuryImport.Enabled && settings.GameDayStatus.Enabled)
+        {
+            checks.Add(new GameDayStatusCheck(settings.InjuryImport, settings.GameDayStatus, settings.ReturnDates));
+        }
+
         if (settings.LineupSnapshot.Enabled && !string.IsNullOrWhiteSpace(nfl.ConnectionString))
         {
             checks.Add(new LineupSnapshotCheck(nfl.ConnectionString, settings.LineupSnapshot, "NFL"));
