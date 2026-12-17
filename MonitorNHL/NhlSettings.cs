@@ -24,5 +24,7 @@ public class NhlSettings
     public int ReprocessIntervalMinutes { get; set; } = 60;
     public int PositionsIntervalHours { get; set; } = 24;
     public string FanTraxLeagueId { get; set; } = "";
+    public string FantraxProxyUrl { get; set; } = "https://fantrax.rotomonster.com";
+    public string FantraxProxyKey { get; set; } = "";
     public string YahooGameKey { get; set; } = "477";
 }

@@ -13,7 +13,8 @@ namespace MonitorNHL.Checks;
 public class NhlPositionsCheck : MonitorCheck
 {
     private readonly NhlContext _nhl;
-    private readonly NhlPositionFeeds _feeds = new();
+    private NhlPositionFeeds? _feedsCache;
+    private NhlPositionFeeds _feeds => _feedsCache ??= new NhlPositionFeeds { Fantrax = string.IsNullOrWhiteSpace(_nhl.Settings.FantraxProxyKey) ? null : new RotoMonsterExternalAPIs.Client.Services.Fantrax.RotoMonsterFantraxClient(_nhl.Settings.FantraxProxyUrl, _nhl.Settings.FantraxProxyKey) };
 
     public NhlPositionsCheck(NhlContext nhl)
     {

@@ -29,6 +29,7 @@ public class NflContext
             : settings.BoxScoreCacheFolder;
         Nflverse = new NflverseProvider(http);
         PositionFeeds = new NflPositionFeeds(http);
+        if (!string.IsNullOrWhiteSpace(settings.FantraxProxyKey)) PositionFeeds.Fantrax = new RotoMonsterExternalAPIs.Client.Services.Fantrax.RotoMonsterFantraxClient(settings.FantraxProxyUrl, settings.FantraxProxyKey);
     }
 
     public NflSettings Settings { get; }
